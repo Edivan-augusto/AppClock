@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FitBlue (Ele)</string>
+
+    <string name="scan">Procurar dispositivos</string>
+    <string name="idle">Pronto</string>
+    <string name="request_permissions">Permissões de Bluetooth</string>
+    <string name="no_devices">Nenhum dispositivo encontrado</string>
+</resources>

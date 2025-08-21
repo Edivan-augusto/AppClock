@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.automatizaay.fitblue.app-mergeElaReleaseResources-61:/layout/activity_main.xml",
+        "source": "com.automatizaay.fitblue.app-main-65:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-mergeElaReleaseResources-61:/layout/notification_relay.xml",
+        "source": "com.automatizaay.fitblue.app-main-65:/layout/notification_relay.xml"
+    }
+]

@@ -1,0 +1,138 @@
+[
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_saudades.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_saudades.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/layout_activity_main.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/font_inter_semibold.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/font/inter_semibold.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_te_amo.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_te_amo.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_tema_escuro.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_tema_escuro.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/font_montserrat_bold.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/font/montserrat_bold.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_battery_empty.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_battery_empty.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/font_montserrat_semibold.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/font/montserrat_semibold.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_home_solid.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_home_solid.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_settings.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_bluetooth_circle.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_bluetooth_circle.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_toggle_on.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/toggle_on.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_clock_pass.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_clock_pass.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_dot_circle.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/dot_circle.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_bluetooth_circle_solid.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_bluetooth_circle_solid.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_settings_solid.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_settings_solid.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_calendar.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/font_inter_regular.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/font/inter_regular.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_beijo.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_beijo.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_tema_sistema.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_tema_sistema.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_battery_mid.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_battery_mid.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_human_solid.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_human_solid.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_battery_slash.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_battery_slash.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/layout_notification_relay.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/layout/notification_relay.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_tema_claro.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_tema_claro.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_battery_full.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_battery_full.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_toggle_off.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/toggle_off.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_fala_comigo.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_fala_comigo.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/font_inter_medium.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/font/inter_medium.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_battery_low.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_battery_low.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-elaRelease-62:/drawable_ic_home.xml.flat",
+        "source": "com.automatizaay.fitblue.app-main-65:/drawable/ic_home.xml"
+    }
+]

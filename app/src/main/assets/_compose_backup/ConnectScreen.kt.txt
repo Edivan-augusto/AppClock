@@ -1,0 +1,172 @@
+package com.automatizaay.fitblue.screens
+
+import android.Manifest
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.le.ScanResult
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.location.LocationManager
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.automatizaay.fitblue.ui.theme.Info
+import com.automatizaay.fitblue.ui.theme.Primary
+import com.automatizaay.fitblue.ui.theme.Success
+import com.automatizaay.fitblue.ui.theme.Warning
+import com.automatizaay.fitblue.vm.ScanViewModel
+
+private fun requiredPermissions(): Array<String> =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
+    else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+
+private fun hasAllPermissions(ctx: Context): Boolean =
+    requiredPermissions().all {
+        ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED
+    }
+
+private fun isLocationEnabled(ctx: Context): Boolean {
+    val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    return try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) lm.isLocationEnabled
+        else Settings.Secure.getInt(ctx.contentResolver, Settings.Secure.LOCATION_MODE, 0) != 0
+    } catch (_: Throwable) { false }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ConnectScreen(onConnected: () -> Unit) {
+    val vm: ScanViewModel = viewModel()
+    val scanning by vm.isScanning.collectAsState()
+    val devices by vm.devices.collectAsState()
+    val connected by vm.connected.collectAsState()
+    val status by vm.statusMsg.collectAsState()
+
+    val ctx = LocalContext.current
+    var locEnabled by remember { mutableStateOf(isLocationEnabled(ctx)) }
+    var selected by remember { mutableStateOf<ScanResult?>(null) }
+
+    val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted.values.all { it }) {
+            locEnabled = isLocationEnabled(ctx)
+            if (vm.isBluetoothOn() && (locEnabled || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)) vm.start()
+        }
+    }
+    val enableBtLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+    val openLocSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { locEnabled = isLocationEnabled(ctx) }
+
+    LaunchedEffect(connected) { if (connected) onConnected() }
+
+    Column(Modifier.fillMaxSize()) {
+        val (bannerColor, bannerText, bannerAction, actionLabel) = remember(scanning, connected, status, locEnabled) {
+            when {
+                !hasAllPermissions(ctx) -> Quad(Warning, "Sem permissões de Bluetooth", { permLauncher.launch(requiredPermissions()) }, "Conceder")
+                !vm.isBluetoothOn() -> Quad(Info, "Bluetooth desligado", { enableBtLauncher.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) }, "Ligar")
+                !locEnabled && Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> Quad(Info, "Localização desligada", { openLocSettings.launch(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }, "Ativar")
+                scanning -> Quad(Primary, "Escaneando dispositivos…", { vm.stop() }, "Parar")
+                connected -> Quad(Success, "Conectado", { /* noop */ }, null)
+                else -> Quad(Primary, "Pronto para escanear", { vm.start() }, "Buscar")
+            }
+        }
+        AssistChip(
+            onClick = { bannerAction?.invoke() },
+            label = { Text(bannerText, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            colors = AssistChipDefaults.assistChipColors(containerColor = bannerColor, labelColor = MaterialTheme.colorScheme.onPrimary),
+            modifier = Modifier.padding(16.dp).height(32.dp)
+        )
+
+        val buttonText = when {
+            !hasAllPermissions(ctx) -> "Conceder permissões"
+            !vm.isBluetoothOn() -> "Ligar Bluetooth"
+            !locEnabled && Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> "Ativar Localização"
+            scanning -> "Parar Busca"
+            connected -> "Desconectar"
+            selected != null -> "Conectar"
+            else -> "Iniciar Busca"
+        }
+        val primaryColor by androidx.compose.animation.animateColorAsState(
+            targetValue = if (scanning) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
+            animationSpec = tween(180, easing = FastOutSlowInEasing),
+            label = "btnColor"
+        )
+        Button(
+            onClick = {
+                when {
+                    !hasAllPermissions(ctx) -> permLauncher.launch(requiredPermissions())
+                    !vm.isBluetoothOn() -> enableBtLauncher.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
+                    !locEnabled && Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> openLocSettings.launch(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                    scanning -> vm.stop()
+                    connected -> vm.disconnect()
+                    selected != null -> selected?.let { vm.connect(it) }
+                    else -> vm.start()
+                }
+            },
+            modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(48.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = primaryColor)
+        ) { Text(buttonText) }
+
+        AnimatedVisibility(visible = !connected) {
+            Column {
+                if (devices.isEmpty() && scanning) {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(16.dp))
+                }
+                LazyColumn(Modifier.fillMaxSize()) {
+                    items(devices) { r ->
+                        DeviceRow(
+                            r = r,
+                            selected = selected?.device?.address == r.device.address,
+                            onClick = { selected = r }
+                        )
+                    }
+                }
+            }
+        }
+        if (connected) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("Dispositivo conectado. Acesse a aba Payloads.", color = Success)
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceRow(r: ScanResult, selected: Boolean, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    val hasConnectPerm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        ContextCompat.checkSelfPermission(ctx, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+    } else true
+
+    val advName = r.scanRecord?.deviceName?.takeIf { !it.isNullOrBlank() }
+    val devName = if (hasConnectPerm) r.device.name?.takeIf { !it.isNullOrBlank() } else null
+    val safeName = (advName ?: devName) ?: "Sem nome"
+    val safeAddr = if (hasConnectPerm) (r.device.address ?: "??:??:??:??:??:??") else "Endereço oculto"
+    val rssi = r.rssi
+
+    ListItem(
+        headlineContent = { Text(safeName) },
+        supportingContent = { Text("$safeAddr • ${rssi} dBm") },
+        trailingContent = { if (selected) AssistChip(onClick = {}, label = { Text("Selecionado") }) },
+        modifier = Modifier.fillMaxWidth().clickable { onClick() }.padding(horizontal = 8.dp, vertical = 4.dp)
+    )
+    Divider()
+}
+
+private data class Quad<A,B,C,D>(val a:A,val b:B,val c:C,val d:D)

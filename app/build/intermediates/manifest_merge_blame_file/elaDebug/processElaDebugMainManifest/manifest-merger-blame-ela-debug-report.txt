@@ -1,0 +1,225 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.automatizaay.fitblue.ela"
+4    android:versionCode="1"
+5    android:versionName="1.0-ela" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Android <= 11 (R) -->
+12    <uses-permission
+12-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:6:5-95
+13        android:name="android.permission.BLUETOOTH"
+13-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:6:22-65
+14        android:maxSdkVersion="30" />
+14-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:6:66-92
+15    <uses-permission
+15-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:7:5-101
+16        android:name="android.permission.BLUETOOTH_ADMIN"
+16-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:7:22-71
+17        android:maxSdkVersion="30" />
+17-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:7:72-98
+18    <uses-permission
+18-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:8:5-106
+19        android:name="android.permission.ACCESS_FINE_LOCATION"
+19-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:8:22-76
+20        android:maxSdkVersion="30" />
+20-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:8:77-103
+21    <uses-permission
+21-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:9:5-108
+22        android:name="android.permission.ACCESS_COARSE_LOCATION"
+22-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:9:22-78
+23        android:maxSdkVersion="30" />
+23-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:9:79-105
+24
+25    <!-- Comuns -->
+26    <uses-permission android:name="android.permission.INTERNET" />
+26-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:12:5-67
+26-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:12:22-64
+27    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+27-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:13:5-77
+27-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:13:22-74
+28    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+28-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:14:5-77
+28-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:14:22-74
+29    <!-- Tipos de FGS usados (Android 14+) -->
+30    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+30-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:16:5-87
+30-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:16:22-84
+31    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+31-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:17:5-94
+31-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:17:22-91
+32
+33    <!-- Android 12+ -->
+34    <uses-permission
+34-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:20:5-22:58
+35        android:name="android.permission.BLUETOOTH_SCAN"
+35-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:21:9-57
+36        android:usesPermissionFlags="neverForLocation" />
+36-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:22:9-55
+37    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+37-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:23:5-76
+37-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:23:22-73
+38
+39    <uses-feature
+39-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:25:5-90
+40        android:name="android.hardware.bluetooth_le"
+40-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:25:19-63
+41        android:required="true" />
+41-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:25:64-87
+42
+43    <permission
+43-->[androidx.core:core:1.13.1] C:\Users\klauu\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+44        android:name="com.automatizaay.fitblue.ela.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+44-->[androidx.core:core:1.13.1] C:\Users\klauu\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+45        android:protectionLevel="signature" />
+45-->[androidx.core:core:1.13.1] C:\Users\klauu\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+46
+47    <uses-permission android:name="com.automatizaay.fitblue.ela.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+47-->[androidx.core:core:1.13.1] C:\Users\klauu\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+47-->[androidx.core:core:1.13.1] C:\Users\klauu\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+48
+49    <application
+49-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:27:5-59:19
+50        android:allowBackup="true"
+50-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:31:9-35
+51        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+51-->[androidx.core:core:1.13.1] C:\Users\klauu\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+52        android:debuggable="true"
+53        android:extractNativeLibs="false"
+54        android:icon="@mipmap/ic_launcher"
+54-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:29:9-43
+55        android:label="@string/app_name"
+55-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:28:9-41
+56        android:roundIcon="@mipmap/ic_launcher_round"
+56-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:30:9-54
+57        android:supportsRtl="true"
+57-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:32:9-35
+58        android:testOnly="true"
+59        android:theme="@style/Theme.FitBlue" >
+59-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:33:9-45
+60        <activity
+60-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:35:9-42:20
+61            android:name="com.automatizaay.fitblue.MainActivity"
+61-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:36:13-41
+62            android:exported="true" >
+62-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:37:13-36
+63            <intent-filter>
+63-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:38:13-41:29
+64                <action android:name="android.intent.action.MAIN" />
+64-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:39:17-69
+64-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:39:25-66
+65
+66                <category android:name="android.intent.category.LAUNCHER" />
+66-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:40:17-77
+66-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:40:27-74
+67            </intent-filter>
+68        </activity>
+69
+70        <receiver
+70-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:45:9-51:20
+71            android:name="com.automatizaay.fitblue.system.MuteReceiver"
+71-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:46:13-48
+72            android:exported="false" >
+72-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:47:13-37
+73            <intent-filter>
+73-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:48:13-50:29
+74                <action android:name="com.automatizaay.fitblue.TOGGLE_MUTE" />
+74-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:49:17-79
+74-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:49:25-76
+75            </intent-filter>
+76        </receiver>
+77
+78        <service
+78-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:54:9-57:72
+79            android:name="com.automatizaay.fitblue.relay.RelayService"
+79-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:55:13-47
+80            android:exported="false"
+80-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:56:13-37
+81            android:foregroundServiceType="dataSync|connectedDevice" />
+81-->C:\Users\klauu\AndroidStudioProjects\FitBlue\app\src\main\AndroidManifest.xml:57:13-69
+82
+83        <activity
+83-->[androidx.compose.ui:ui-tooling-android:1.6.6] C:\Users\klauu\.gradle\caches\transforms-4\cae71be98627407a9144bbafe4f99067\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+84            android:name="androidx.compose.ui.tooling.PreviewActivity"
+84-->[androidx.compose.ui:ui-tooling-android:1.6.6] C:\Users\klauu\.gradle\caches\transforms-4\cae71be98627407a9144bbafe4f99067\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+85            android:exported="true" />
+85-->[androidx.compose.ui:ui-tooling-android:1.6.6] C:\Users\klauu\.gradle\caches\transforms-4\cae71be98627407a9144bbafe4f99067\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+86
+87        <provider
+87-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+88            android:name="androidx.startup.InitializationProvider"
+88-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+89            android:authorities="com.automatizaay.fitblue.ela.androidx-startup"
+89-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+90            android:exported="false" >
+90-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+91            <meta-data
+91-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+92                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+92-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+93                android:value="androidx.startup" />
+93-->[androidx.emoji2:emoji2:1.3.0] C:\Users\klauu\.gradle\caches\transforms-4\192474c036ec43764acdf6f3e34ae042\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+94            <meta-data
+94-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\klauu\.gradle\caches\transforms-4\be3bf2561d4c33f9b6eb7fb85e864c52\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:29:13-31:52
+95                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+95-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\klauu\.gradle\caches\transforms-4\be3bf2561d4c33f9b6eb7fb85e864c52\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:30:17-78
+96                android:value="androidx.startup" />
+96-->[androidx.lifecycle:lifecycle-process:2.8.6] C:\Users\klauu\.gradle\caches\transforms-4\be3bf2561d4c33f9b6eb7fb85e864c52\transformed\lifecycle-process-2.8.6\AndroidManifest.xml:31:17-49
+97            <meta-data
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+98                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+99                android:value="androidx.startup" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+100        </provider>
+101
+102        <activity
+102-->[androidx.compose.ui:ui-test-manifest:1.6.6] C:\Users\klauu\.gradle\caches\transforms-4\a0860de97f56b709270368de342530e8\transformed\ui-test-manifest-1.6.6\AndroidManifest.xml:23:9-25:39
+103            android:name="androidx.activity.ComponentActivity"
+103-->[androidx.compose.ui:ui-test-manifest:1.6.6] C:\Users\klauu\.gradle\caches\transforms-4\a0860de97f56b709270368de342530e8\transformed\ui-test-manifest-1.6.6\AndroidManifest.xml:24:13-63
+104            android:exported="true" />
+104-->[androidx.compose.ui:ui-test-manifest:1.6.6] C:\Users\klauu\.gradle\caches\transforms-4\a0860de97f56b709270368de342530e8\transformed\ui-test-manifest-1.6.6\AndroidManifest.xml:25:13-36
+105
+106        <receiver
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+107            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+108            android:directBootAware="false"
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+109            android:enabled="true"
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+110            android:exported="true"
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+111            android:permission="android.permission.DUMP" >
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+112            <intent-filter>
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+113                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+114            </intent-filter>
+115            <intent-filter>
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+116                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+117            </intent-filter>
+118            <intent-filter>
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+119                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+120            </intent-filter>
+121            <intent-filter>
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+122                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+122-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+122-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\klauu\.gradle\caches\transforms-4\4e16cc280eaa0a1f5277c41379c36ea2\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+123            </intent-filter>
+124        </receiver>
+125    </application>
+126
+127</manifest>

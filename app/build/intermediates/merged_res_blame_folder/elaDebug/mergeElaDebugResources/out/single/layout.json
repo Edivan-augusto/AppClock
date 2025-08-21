@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "C:\\Users\\klauu\\.gradle\\daemon\\8.7\\com.automatizaay.fitblue.app-mergeElaDebugResources-65:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\klauu\\.gradle\\daemon\\8.7\\com.automatizaay.fitblue.app-main-70:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\klauu\\.gradle\\daemon\\8.7\\com.automatizaay.fitblue.app-mergeElaDebugResources-65:\\layout\\notification_relay.xml",
+        "source": "C:\\Users\\klauu\\.gradle\\daemon\\8.7\\com.automatizaay.fitblue.app-main-70:\\layout\\notification_relay.xml"
+    },
+    {
+        "merged": "com.automatizaay.fitblue.app-mergeElaDebugResources-65:/layout/notification_relay.xml",
+        "source": "com.automatizaay.fitblue.app-main-70:/layout/notification_relay.xml"
+    }
+]

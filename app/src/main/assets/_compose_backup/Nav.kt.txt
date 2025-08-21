@@ -1,0 +1,96 @@
+package com.automatizaay.fitblue.navigation
+
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.automatizaay.fitblue.screens.ConnectScreen
+import com.automatizaay.fitblue.screens.PayloadsScreen
+import com.automatizaay.fitblue.ui.theme.Primary
+import com.automatizaay.fitblue.ui.theme.PrimaryDark
+
+sealed class Dest(val route: String, val label: String, val icon: ImageVector) {
+    data object Connect : Dest("connect", "Conectar", Icons.Filled.Bluetooth)
+    data object Payloads : Dest("payloads", "Payloads", Icons.Outlined.Bolt)
+}
+
+@Composable
+fun AppScaffold() {
+    val nav = rememberNavController()
+    Scaffold(
+        topBar = {
+            SmallTopAppBar(
+                title = {},
+                navigationIcon = {
+                    IconButton(onClick = { /* settings */ }) {
+                        Icon(Icons.Filled.Settings, contentDescription = "Config")
+                    }
+                },
+                colors = TopAppBarDefaults.smallTopAppBarColors(
+                    containerColor = Primary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
+                )
+            )
+        },
+        bottomBar = { AppBottomBar(nav) }
+    ) { padding ->
+        AppNavGraph(nav, Modifier.padding(padding))
+    }
+}
+
+@Composable
+private fun AppBottomBar(nav: NavHostController) {
+    val items = listOf(Dest.Connect, Dest.Payloads)
+    NavigationBar(containerColor = Primary) {
+        val current by nav.currentBackStackEntryAsState()
+        val currentRoute = current?.destination?.route
+        items.forEach { item ->
+            val selected = currentRoute == item.route
+            val scale by animateFloatAsState(if (selected) 1f else 0.95f, tween(180, easing = FastOutSlowInEasing), label = "navScale")
+            NavigationBarItem(
+                selected = selected,
+                onClick = {
+                    nav.navigate(item.route) {
+                        popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                icon = {
+                    Icon(item.icon, contentDescription = item.label, modifier = Modifier.scale(scale),
+                        tint = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.6f))
+                },
+                label = {
+                    Crossfade(targetState = selected, label = "navLabelFade") { isSel ->
+                        Text(item.label, color = if (isSel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.6f))
+                    }
+                },
+                alwaysShowLabel = true,
+                colors = NavigationBarItemDefaults.colors(indicatorColor = PrimaryDark)
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppNavGraph(nav: NavHostController, modifier: Modifier = Modifier) {
+    NavHost(navController = nav, startDestination = Dest.Connect.route, modifier = modifier) {
+        composable(Dest.Connect.route) { ConnectScreen(onConnected = { /* navigate if needed */ }) }
+        composable(Dest.Payloads.route) { PayloadsScreen() }
+    }
+}
